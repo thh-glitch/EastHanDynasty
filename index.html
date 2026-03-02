@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>歷史RPG：東漢衰亡錄</title>
+    <style>
+        /* RPG 遊戲風格色彩與字體 */
+        :root {
+            --bg-color: #1a1a24; /* 深色背景 */
+            --box-bg: #000080; /* 經典RPG藍色對話框 */
+            --border-color: #ffffff;
+            --text-color: #f8f8f8;
+            --highlight-color: #ffd700; /* 金黃色強調 */
+            --wrong-color: #ff6b6b;
+            --correct-color: #4ecd96;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            font-family: "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+            line-height: 1.8;
+            margin: 0;
+            padding: 20px;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        h1 {
+            color: var(--highlight-color);
+            text-shadow: 2px 2px 0 #000;
+            letter-spacing: 2px;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        /* RPG 對話框設定 */
+        .rpg-box {
+            background-color: var(--box-bg);
+            border: 4px solid var(--border-color);
+            border-radius: 8px;
+            padding: 25px;
+            margin-bottom: 20px;
+            box-shadow: inset 0 0 10px rgba(0,0,0,0.5), 5px 5px 15px rgba(0,0,0,0.5);
+            display: none; /* 預設隱藏，透過JS控制顯示 */
+            animation: fadeIn 0.5s ease-in-out;
+        }
+
+        .rpg-box.active {
+            display: block;
+        }
+
+        .stage-title {
+            color: var(--highlight-color);
+            border-bottom: 2px dashed #fff;
+            padding-bottom: 10px;
+            margin-top: 0;
+            font-size: 1.4rem;
+        }
+
+        .question-text {
+            font-size: 1.1rem;
+            margin-bottom: 20px;
+        }
+
+        /* 選擇題按鈕 */
+        .options-container {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .option-btn {
+            background-color: rgba(255, 255, 255, 0.1);
+            color: var(--text-color);
+            border: 2px solid #aaa;
+            padding: 12px 20px;
+            font-size: 1.1rem;
+            font-family: inherit;
+            cursor: pointer;
+            text-align: left;
+            border-radius: 4px;
+            transition: all 0.2s;
+        }
+
+        .option-btn:hover {
+            background-color: rgba(255, 255, 255, 0.2);
+            border-color: var(--highlight-color);
+        }
+
+        .feedback {
+            margin-top: 15px;
+            font-weight: bold;
+            display: none;
+            padding: 10px;
+            border-radius: 4px;
+        }
+
+        .feedback.wrong {
+            display: block;
+            background-color: rgba(255, 107, 107, 0.2);
+            color: var(--wrong-color);
+            border-left: 4px solid var(--wrong-color);
+        }
+
+        .feedback.correct {
+            display: block;
+            background-color: rgba(78, 205, 150, 0.2);
+            color: var(--correct-color);
+            border-left: 4px solid var(--correct-color);
+        }
+
+        /* 總結區塊 */
+        .summary-box {
+            background-color: #2b2b2b;
+            border: 4px solid var(--highlight-color);
+        }
+
+        .term {
+            color: var(--highlight-color);
+            font-weight: bold;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>📜 東漢衰亡錄：權力與戰火</h1>
+    <p>玩家請就位。讓我們回到一千八百多年前，找出東漢帝國崩潰的真相...</p>
+</header>
+
+<div class="container" id="game-container">
+
+    <div class="rpg-box active" id="q1">
+        <h2 class="stage-title">第一局：權力的真空</h2>
+        <div class="question-text">
+            【系統提示】查閱東漢中後期的皇家檔案：<br>
+            - 漢和帝：10歲登基<br>
+            - 漢殤帝：出生100多天登基<br>
+            - 漢安帝：13歲登基<br>
+            - 漢順帝：11歲登基<br>
+            - 漢沖帝：2歲登基<br><br>
+            <strong>問題 1：你發現這些東漢皇帝有什麼共通點？</strong>
+        </div>
+        <div class="options-container">
+            <button class="option-btn" onclick="checkAnswer('q1', false, '檔案顯示他們的歲數都很小哦，請再看清楚。')">A. 他們都是平民出身</button>
+            <button class="option-btn" onclick="checkAnswer('q1', true, '答對了！這就是東漢中後期的致命傷：【君主年幼】。', 'q2')">B. 他們登基時年紀都非常小</button>
+        </div>
+        <div class="feedback" id="fb-q1"></div>
+    </div>
+
+    <div class="rpg-box" id="q2">
+        <h2 class="stage-title">第一局：權力的真空</h2>
+        <div class="question-text">
+            <strong>問題 2：正因為君主年幼（例如只有2歲或10歲），這會對國家管治造成什麼最直接的問題？</strong>
+        </div>
+        <div class="options-container">
+            <button class="option-btn" onclick="checkAnswer('q2', true, '完全正確！小皇帝根本【無力處理政務】，國家必須有人代管。', 'q3')">A. 皇帝沒有能力處理複雜的國家政事</button>
+            <button class="option-btn" onclick="checkAnswer('q2', false, '幾歲的小孩連字都未認全，最大的問題應該是無法處理國家大事。')">B. 皇帝會因為貪玩而花光國庫</button>
+        </div>
+        <div class="feedback" id="fb-q2"></div>
+    </div>
+
+    <div class="rpg-box" id="q3">
+        <h2 class="stage-title">第一局：權力的真空</h2>
+        <div class="question-text">
+            <strong>問題 3：既然小皇帝無力處理政務，你認為當時實際上是由誰來替他管治國家？</strong>
+        </div>
+        <div class="options-container">
+            <button class="option-btn" onclick="checkAnswer('q3', false, '平民百姓沒有權力進入皇宮干涉朝政哦。')">A. 地方上的平民百姓</button>
+            <button class="option-btn" onclick="checkAnswer('q3', true, '答對了！通常由【太后臨朝】聽政，並重用太后的娘家親戚（父親或兄弟），這些親戚被稱為【外戚】。這導致了「外戚專權」。', 'q4')">B. 皇帝的母親（太后）及其家族親戚</button>
+        </div>
+        <div class="feedback" id="fb-q3"></div>
+    </div>
+
+    <div class="rpg-box" id="q4">
+        <h2 class="stage-title">第一局：權力的反擊</h2>
+        <div class="question-text">
+            <strong>問題 4：時間流逝，當年的小皇帝逐漸長大了。你認為這時朝廷的局面會出現什麼變化？</strong>
+        </div>
+        <div class="options-container">
+            <button class="option-btn" onclick="checkAnswer('q4', true, '沒錯！皇帝長大後不想再做傀儡，欲從外戚手中奪回大權。', 'q5')">A. 皇帝欲親自執政，想從外戚手中奪回權力</button>
+            <button class="option-btn" onclick="checkAnswer('q4', false, '皇帝也是有權力慾望的，長大後通常不會甘心做傀儡。')">B. 皇帝為了報恩，將皇位讓給外戚</button>
+        </div>
+        <div class="feedback" id="fb-q4"></div>
+    </div>
+
+    <div class="rpg-box" id="q5">
+        <h2 class="stage-title">第一局：權力的反擊</h2>
+        <div class="question-text">
+            <strong>問題 5：皇帝雖然想奪權，但朝廷上下都是外戚的眼線。皇帝在深宮之中，唯一能接觸到、能幫他除掉外戚的人是誰？</strong>
+        </div>
+        <div class="options-container">
+            <button class="option-btn" onclick="checkAnswer('q5', false, '邊疆將軍遠在天邊，等他們回來皇帝可能已經遇害了。')">A. 駐守邊疆的將軍</button>
+            <button class="option-btn" onclick="checkAnswer('q5', true, '答對了！皇帝只能依靠在宮中服侍他的【宦官】（太監）。成功奪權後，宦官因為有功，變成了新的專權者，這就是「宦官專權」。', 'summary1')">B. 在宮中貼身服侍他的太監（宦官）</button>
+        </div>
+        <div class="feedback" id="fb-q5"></div>
+    </div>
+
+    <div class="rpg-box summary-box" id="summary1">
+        <h2 class="stage-title">📜 第一局結算：戚宦交替掌權的循環</h2>
+        <div class="question-text">
+            東漢中後期陷入了一個可怕的死循環：<br><br>
+            1. <span class="term">君主年幼</span>即位，無力政事。<br>
+            2. <span class="term">太后臨朝</span>，引發 <span class="term">外戚專權</span>。<br>
+            3. 君主長大，欲奪回權力。<br>
+            4. 皇帝依靠 <span class="term">宦官</span> 除掉外戚，引發 <span class="term">宦官專權</span>。<br>
+            5. 君主大多 <span class="term">早逝</span>，下一個年幼君主又登基...<br><br>
+            這個循環不斷重覆，讓東漢朝廷變得極度腐敗。
+        </div>
+        <button class="option-btn" style="width: 100%; text-align: center; border-color: var(--highlight-color);" onclick="nextStage('q6')">進入第二局：正義的代價</button>
+    </div>
+
+    <div class="rpg-box" id="q6">
+        <h2 class="stage-title">第二局：正義的代價</h2>
+        <div class="question-text">
+            <strong>問題 6：宦官專權，貪污舞弊。朝廷中有一群有學問、有理想的官員和讀書人（士人），你認為他們對此會有什麼反應？</strong>
+        </div>
+        <div class="options-container">
+            <button class="option-btn" onclick="checkAnswer('q6', true, '正確！他們常聚在一起議論朝政，批評宦官，這在當時被稱為【清議之風】。', 'q7')">A. 聚在一起議論朝政，公開批評宦官</button>
+            <button class="option-btn" onclick="checkAnswer('q6', false, '士人通常受儒家思想影響，重視道德，不會輕易同流合污。')">B. 為了升官發財，主動討好宦官</button>
+        </div>
+        <div class="feedback" id="fb-q6"></div>
+    </div>
+
+    <div class="rpg-box" id="q7">
+        <h2 class="stage-title">第二局：正義的代價</h2>
+        <div class="question-text">
+            <strong>問題 7：士人的批評惹怒了大權在握的宦官。在桓帝和靈帝時期，宦官對這群批評他們的士人採取了什麼行動？</strong>
+        </div>
+        <div class="options-container">
+            <button class="option-btn" onclick="checkAnswer('q7', false, '宦官專橫跋扈，是不會虛心接受批評的。')">A. 虛心接受批評，改善施政</button>
+            <button class="option-btn" onclick="checkAnswer('q7', true, '答對了！宦官殘酷報復，大量捕殺士人，並禁止他們做官。這場政治迫害史稱【黨錮之禍】。結果國家忠良盡失，施政更加敗壞。', 'q8')">B. 展開報復，大量捕殺士人並禁止他們做官</button>
+        </div>
+        <div class="feedback" id="fb-q7"></div>
+    </div>
+
+    <div class="rpg-box" id="q8">
+        <h2 class="stage-title">第三局：官逼民反</h2>
+        <div class="question-text">
+            <strong>問題 8：朝廷忠良被殺光，施政敗壞，加上天災連連。人民生活極度困苦，連飯都吃不飽。你認為走投無路的百姓最終會怎麼做？</strong>
+        </div>
+        <div class="options-container">
+            <button class="option-btn" onclick="checkAnswer('q8', true, '正確！人民的不滿最終爆發為【民變】。其中最大規模的是張角以宗教號召的【黃巾之亂】，動搖了東漢統治。', 'q9')">A. 發起武裝叛亂（民變）</button>
+            <button class="option-btn" onclick="checkAnswer('q8', false, '當生存受到威脅時，人民是很難一直默默忍受的。')">B. 默默忍受，等待朝廷變好</button>
+        </div>
+        <div class="feedback" id="fb-q8"></div>
+    </div>
+
+    <div class="rpg-box" id="q9">
+        <h2 class="stage-title">終局：東漢的滅亡</h2>
+        <div class="question-text">
+            <strong>問題 9：面對全國數十萬的黃巾軍，腐敗的東漢中央軍隊根本無力平亂。為了解決危機，皇帝做出了什麼致命的決定？</strong>
+        </div>
+        <div class="options-container">
+            <button class="option-btn" onclick="checkAnswer('q9', false, '皇帝連政事都處理不好，更不可能親自上陣殺敵。')">A. 皇帝親自率領禁軍上前線作戰</button>
+            <button class="option-btn" onclick="checkAnswer('q9', true, '沒錯！皇帝將軍事權力下放給地方長官【州牧】，讓他們自己招兵買馬平亂。', 'q10')">B. 將兵權下放給地方長官（州牧）去平亂</button>
+        </div>
+        <div class="feedback" id="fb-q9"></div>
+    </div>
+
+    <div class="rpg-box" id="q10">
+        <h2 class="stage-title">終局：東漢的滅亡</h2>
+        <div class="question-text">
+            <strong>問題 10：黃巾之亂最終被平定了。但你認為這些手握重兵、自己招兵買馬的地方州牧，事後會乖乖聽從衰弱朝廷的命令，交回兵權嗎？</strong>
+        </div>
+        <div class="options-container">
+            <button class="option-btn" onclick="checkAnswer('q10', false, '在權力面前，加上朝廷已經失去威信，州牧們是不會輕易交出兵權的。')">A. 會，因為他們對大漢皇帝絕對忠誠</button>
+            <button class="option-btn" onclick="checkAnswer('q10', true, '完全正確！州牧們擁兵自重，拒絕交回兵權，各自佔據地盤，這就是【州牧割據】。', 'summary-final')">B. 不會，他們擁兵自立，各自佔據地盤稱霸</button>
+        </div>
+        <div class="feedback" id="fb-q10"></div>
+    </div>
+
+    <div class="rpg-box summary-box" id="summary-final">
+        <h2 class="stage-title">📜 遊戲通關：三國時代開啟</h2>
+        <div class="question-text">
+            你已經解開了東漢衰亡的完整路徑：<br><br>
+            <span class="term">戚宦相爭</span> (政治黑暗) ➔ <span class="term">黨錮之禍</span> (忠良盡失) ➔ <span class="term">黃巾之亂</span> (動搖國本) ➔ <span class="term">州牧割據</span> (名存實亡)<br><br>
+            東漢朝廷從此失去了對國家的控制。曹操、劉備、孫權等群雄在「州牧割據」的亂局中陸續崛起，中國歷史正式邁入群雄逐鹿的<strong>魏蜀吳三國時代</strong>！
+        </div>
+    </div>
+
+</div>
+
+<script>
+    // 檢查答案的邏輯
+    function checkAnswer(currentId, isCorrect, message, nextId = null) {
+        const feedbackEl = document.getElementById('fb-' + currentId);
+        
+        if (isCorrect) {
+            feedbackEl.className = 'feedback correct';
+            feedbackEl.innerHTML = message;
+            
+            // 如果有下一關，延遲1.5秒後顯示
+            if (nextId) {
+                setTimeout(() => {
+                    document.getElementById(nextId).classList.add('active');
+                    // 自動捲動到新出現的問題
+                    document.getElementById(nextId).scrollIntoView({ behavior: 'smooth', block: 'center' });
+                }, 1500);
+            }
+        } else {
+            feedbackEl.className = 'feedback wrong';
+            feedbackEl.innerHTML = message + ' (請重新選擇)';
+        }
+    }
+
+    // 進入下一階段（用於總結區塊的按鈕）
+    function nextStage(nextId) {
+        document.getElementById(nextId).classList.add('active');
+        document.getElementById(nextId).scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+</script>
+
+</body>
+</html>
