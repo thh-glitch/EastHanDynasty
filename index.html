@@ -7,12 +7,12 @@
     <style>
         /* RPG 遊戲風格色彩與字體 */
         :root {
-            --bg-color: #1a1a24; /* 深色背景 */
-            --box-bg: #000080; /* 經典RPG藍色對話框 */
+            --bg-color: #1a1a24;
+            --box-bg: #000080;
             --border-color: #ffffff;
             --text-color: #f8f8f8;
-            --highlight-color: #ffd700; /* 金黃色強調 */
-            --wrong-color: #ff6b6b;
+            --highlight-color: #ffd700;
+            --wrong-color: #ffbba6; /* 調整為較柔和的錯誤提示色 */
             --correct-color: #4ecd96;
         }
 
@@ -49,7 +49,7 @@
             padding: 25px;
             margin-bottom: 20px;
             box-shadow: inset 0 0 10px rgba(0,0,0,0.5), 5px 5px 15px rgba(0,0,0,0.5);
-            display: none; /* 預設隱藏，透過JS控制顯示 */
+            display: none;
             animation: fadeIn 0.5s ease-in-out;
         }
 
@@ -97,17 +97,18 @@
 
         .feedback {
             margin-top: 15px;
-            font-weight: bold;
+            font-weight: normal;
             display: none;
-            padding: 10px;
+            padding: 12px;
             border-radius: 4px;
+            line-height: 1.6;
         }
 
         .feedback.wrong {
             display: block;
             background-color: rgba(255, 107, 107, 0.2);
             color: var(--wrong-color);
-            border-left: 4px solid var(--wrong-color);
+            border-left: 4px solid #ff6b6b;
         }
 
         .feedback.correct {
@@ -115,6 +116,7 @@
             background-color: rgba(78, 205, 150, 0.2);
             color: var(--correct-color);
             border-left: 4px solid var(--correct-color);
+            font-weight: bold;
         }
 
         /* 總結區塊 */
@@ -152,10 +154,10 @@
             - 漢安帝：13歲登基<br>
             - 漢順帝：11歲登基<br>
             - 漢沖帝：2歲登基<br><br>
-            <strong>問題 1：你發現這些東漢皇帝有什麼共通點？</strong>
+            <strong>問題 1：根據上述檔案的數字，你發現這些東漢皇帝有什麼共通點？</strong>
         </div>
         <div class="options-container">
-            <button class="option-btn" onclick="checkAnswer('q1', false, '檔案顯示他們的歲數都很小哦，請再看清楚。')">A. 他們都是平民出身</button>
+            <button class="option-btn" onclick="checkAnswer('q1', false, '雖然小朋友可能愛玩，但從這份「皇家檔案」的數字中（甚至有百日嬰兒），我們最直接能推論出的結論並非他們貪玩，而是他們的年紀。請再想想。')">A. 他們只顧玩樂，不理朝政</button>
             <button class="option-btn" onclick="checkAnswer('q1', true, '答對了！這就是東漢中後期的致命傷：【君主年幼】。', 'q2')">B. 他們登基時年紀都非常小</button>
         </div>
         <div class="feedback" id="fb-q1"></div>
@@ -167,8 +169,8 @@
             <strong>問題 2：正因為君主年幼（例如只有2歲或10歲），這會對國家管治造成什麼最直接的問題？</strong>
         </div>
         <div class="options-container">
-            <button class="option-btn" onclick="checkAnswer('q2', true, '完全正確！小皇帝根本【無力處理政務】，國家必須有人代管。', 'q3')">A. 皇帝沒有能力處理複雜的國家政事</button>
-            <button class="option-btn" onclick="checkAnswer('q2', false, '幾歲的小孩連字都未認全，最大的問題應該是無法處理國家大事。')">B. 皇帝會因為貪玩而花光國庫</button>
+            <button class="option-btn" onclick="checkAnswer('q2', true, '完全正確！小皇帝根本【無力處理政務】，國家必須有人代管。', 'q3')">A. 皇帝沒有能力與經驗處理複雜的國家政事</button>
+            <button class="option-btn" onclick="checkAnswer('q2', false, '雖然年幼可能容易生病（這也是東漢君主早逝的原因之一），但對「國家管治」最直接的影響，是他們缺乏知識和經驗去處理國家大事。')">B. 皇帝的身體通常非常虛弱，容易生病</button>
         </div>
         <div class="feedback" id="fb-q2"></div>
     </div>
@@ -176,10 +178,10 @@
     <div class="rpg-box" id="q3">
         <h2 class="stage-title">第一局：權力的真空</h2>
         <div class="question-text">
-            <strong>問題 3：既然小皇帝無力處理政務，你認為當時實際上是由誰來替他管治國家？</strong>
+            <strong>問題 3：既然小皇帝無力處理政務，你認為當時實際上通常是由誰來替他暫時管治國家？</strong>
         </div>
         <div class="options-container">
-            <button class="option-btn" onclick="checkAnswer('q3', false, '平民百姓沒有權力進入皇宮干涉朝政哦。')">A. 地方上的平民百姓</button>
+            <button class="option-btn" onclick="checkAnswer('q3', false, '雖然老臣子有經驗，但在傳統皇權社會，權力通常會先落入與小皇帝最親近的皇室家屬手中，而非直接交給外姓的大臣。')">A. 朝廷裡年資最深、最有學問的老臣子</button>
             <button class="option-btn" onclick="checkAnswer('q3', true, '答對了！通常由【太后臨朝】聽政，並重用太后的娘家親戚（父親或兄弟），這些親戚被稱為【外戚】。這導致了「外戚專權」。', 'q4')">B. 皇帝的母親（太后）及其家族親戚</button>
         </div>
         <div class="feedback" id="fb-q3"></div>
@@ -188,11 +190,11 @@
     <div class="rpg-box" id="q4">
         <h2 class="stage-title">第一局：權力的反擊</h2>
         <div class="question-text">
-            <strong>問題 4：時間流逝，當年的小皇帝逐漸長大了。你認為這時朝廷的局面會出現什麼變化？</strong>
+            <strong>問題 4：時間流逝，當年的小皇帝逐漸長大成人了。面對大權在握的外戚，你認為這時朝廷的局面會出現什麼變化？</strong>
         </div>
         <div class="options-container">
-            <button class="option-btn" onclick="checkAnswer('q4', true, '沒錯！皇帝長大後不想再做傀儡，欲從外戚手中奪回大權。', 'q5')">A. 皇帝欲親自執政，想從外戚手中奪回權力</button>
-            <button class="option-btn" onclick="checkAnswer('q4', false, '皇帝也是有權力慾望的，長大後通常不會甘心做傀儡。')">B. 皇帝為了報恩，將皇位讓給外戚</button>
+            <button class="option-btn" onclick="checkAnswer('q4', true, '沒錯！皇帝長大後不想再做傀儡，欲親政並從外戚手中奪回大權。', 'q5')">A. 皇帝欲親自執政，想從外戚手中奪回權力</button>
+            <button class="option-btn" onclick="checkAnswer('q4', false, '皇帝長大後通常會有自己的主見和權力慾望，極少會甘心一輩子做沒有實權的「傀儡」。')">B. 皇帝會繼續依賴外戚，讓他們永遠代為管治</button>
         </div>
         <div class="feedback" id="fb-q4"></div>
     </div>
@@ -200,11 +202,11 @@
     <div class="rpg-box" id="q5">
         <h2 class="stage-title">第一局：權力的反擊</h2>
         <div class="question-text">
-            <strong>問題 5：皇帝雖然想奪權，但朝廷上下都是外戚的眼線。皇帝在深宮之中，唯一能接觸到、能幫他除掉外戚的人是誰？</strong>
+            <strong>問題 5：皇帝雖然想奪權，但朝廷上下都是外戚的眼線。皇帝在深宮之中，最容易暗中聯絡並依靠誰來除掉外戚？</strong>
         </div>
         <div class="options-container">
-            <button class="option-btn" onclick="checkAnswer('q5', false, '邊疆將軍遠在天邊，等他們回來皇帝可能已經遇害了。')">A. 駐守邊疆的將軍</button>
-            <button class="option-btn" onclick="checkAnswer('q5', true, '答對了！皇帝只能依靠在宮中服侍他的【宦官】（太監）。成功奪權後，宦官因為有功，變成了新的專權者，這就是「宦官專權」。', 'summary1')">B. 在宮中貼身服侍他的太監（宦官）</button>
+            <button class="option-btn" onclick="checkAnswer('q5', false, '當時朝廷內外已佈滿外戚的親信，大臣們即使忠心，皇帝也很難在嚴密監視下與他們密謀。皇帝需要的是能每天見到的人。')">A. 忠心耿耿的朝廷大臣（士人）</button>
+            <button class="option-btn" onclick="checkAnswer('q5', true, '答對了！皇帝只能依靠每天貼身照顧他的【宦官】（太監）。成功奪權後，宦官因為有功，變成了新的專權者，這就是「宦官專權」。', 'summary1')">B. 在宮中貼身服侍他的太監（宦官）</button>
         </div>
         <div class="feedback" id="fb-q5"></div>
     </div>
@@ -226,11 +228,11 @@
     <div class="rpg-box" id="q6">
         <h2 class="stage-title">第二局：正義的代價</h2>
         <div class="question-text">
-            <strong>問題 6：宦官專權，貪污舞弊。朝廷中有一群有學問、有理想的官員和讀書人（士人），你認為他們對此會有什麼反應？</strong>
+            <strong>問題 6：宦官專權，貪污舞弊。朝廷中有一群深受儒家思想影響的官員和讀書人（士人），你認為他們對此會有什麼反應？</strong>
         </div>
         <div class="options-container">
             <button class="option-btn" onclick="checkAnswer('q6', true, '正確！他們常聚在一起議論朝政，批評宦官，這在當時被稱為【清議之風】。', 'q7')">A. 聚在一起議論朝政，公開批評宦官</button>
-            <button class="option-btn" onclick="checkAnswer('q6', false, '士人通常受儒家思想影響，重視道德，不會輕易同流合污。')">B. 為了升官發財，主動討好宦官</button>
+            <button class="option-btn" onclick="checkAnswer('q6', false, '雖然有人會選擇明哲保身，但當時的士人深受「天下興亡，匹夫有責」的儒家道德影響，許多人選擇了勇敢站出來發聲，而非逃避。')">B. 紛紛辭官回鄉，不再過問國家大事</button>
         </div>
         <div class="feedback" id="fb-q6"></div>
     </div>
@@ -238,11 +240,11 @@
     <div class="rpg-box" id="q7">
         <h2 class="stage-title">第二局：正義的代價</h2>
         <div class="question-text">
-            <strong>問題 7：士人的批評惹怒了大權在握的宦官。在桓帝和靈帝時期，宦官對這群批評他們的士人採取了什麼行動？</strong>
+            <strong>問題 7：士人的批評惹怒了大權在握的宦官。在桓帝和靈帝時期，宦官對這群批評他們的士人採取了什麼極端的報復行動？</strong>
         </div>
         <div class="options-container">
-            <button class="option-btn" onclick="checkAnswer('q7', false, '宦官專橫跋扈，是不會虛心接受批評的。')">A. 虛心接受批評，改善施政</button>
-            <button class="option-btn" onclick="checkAnswer('q7', true, '答對了！宦官殘酷報復，大量捕殺士人，並禁止他們做官。這場政治迫害史稱【黨錮之禍】。結果國家忠良盡失，施政更加敗壞。', 'q8')">B. 展開報復，大量捕殺士人並禁止他們做官</button>
+            <button class="option-btn" onclick="checkAnswer('q7', false, '流放仍有機會東山再起。宦官的手段更為殘忍徹底，他們要確保這群人永遠無法在政治上翻身。')">A. 將士人全部流放到邊疆充軍</button>
+            <button class="option-btn" onclick="checkAnswer('q7', true, '答對了！宦官大量捕殺士人，並終身禁止他們做官（錮）。這場政治迫害史稱【黨錮之禍】。結果國家忠良盡失，施政更加敗壞。', 'q8')">B. 大量捕殺士人，並明令禁止他們及其門生做官</button>
         </div>
         <div class="feedback" id="fb-q7"></div>
     </div>
@@ -250,11 +252,11 @@
     <div class="rpg-box" id="q8">
         <h2 class="stage-title">第三局：官逼民反</h2>
         <div class="question-text">
-            <strong>問題 8：朝廷忠良被殺光，施政敗壞，加上天災連連。人民生活極度困苦，連飯都吃不飽。你認為走投無路的百姓最終會怎麼做？</strong>
+            <strong>問題 8：朝廷忠良被殺光，施政敗壞，加上天災連連。人民生活極度困苦，連飯都吃不飽。你認為走投無路的百姓最終做出了什麼震動全國的舉動？</strong>
         </div>
         <div class="options-container">
-            <button class="option-btn" onclick="checkAnswer('q8', true, '正確！人民的不滿最終爆發為【民變】。其中最大規模的是張角以宗教號召的【黃巾之亂】，動搖了東漢統治。', 'q9')">A. 發起武裝叛亂（民變）</button>
-            <button class="option-btn" onclick="checkAnswer('q8', false, '當生存受到威脅時，人民是很難一直默默忍受的。')">B. 默默忍受，等待朝廷變好</button>
+            <button class="option-btn" onclick="checkAnswer('q8', true, '正確！人民的不滿最終爆發。其中最大規模的是張角以宗教（太平道）號召的【黃巾之亂】，嚴重動搖了東漢統治。', 'q9')">A. 爆發大規模的武裝叛亂（民變）</button>
+            <button class="option-btn" onclick="checkAnswer('q8', false, '雖然會有難民逃亡，但東漢末年最震撼全國的，是絕望的農民被組織起來，發動了試圖推翻朝廷的大規模反抗。')">B. 大規模向南方逃亡，尋找新的土地</button>
         </div>
         <div class="feedback" id="fb-q8"></div>
     </div>
@@ -262,11 +264,11 @@
     <div class="rpg-box" id="q9">
         <h2 class="stage-title">終局：東漢的滅亡</h2>
         <div class="question-text">
-            <strong>問題 9：面對全國數十萬的黃巾軍，腐敗的東漢中央軍隊根本無力平亂。為了解決危機，皇帝做出了什麼致命的決定？</strong>
+            <strong>問題 9：面對全國數十萬的黃巾軍，腐敗的東漢中央軍隊根本無力平亂。為了解決燃眉之急，皇帝做出了什麼致命的決定？</strong>
         </div>
         <div class="options-container">
-            <button class="option-btn" onclick="checkAnswer('q9', false, '皇帝連政事都處理不好，更不可能親自上陣殺敵。')">A. 皇帝親自率領禁軍上前線作戰</button>
-            <button class="option-btn" onclick="checkAnswer('q9', true, '沒錯！皇帝將軍事權力下放給地方長官【州牧】，讓他們自己招兵買馬平亂。', 'q10')">B. 將兵權下放給地方長官（州牧）去平亂</button>
+            <button class="option-btn" onclick="checkAnswer('q9', false, '雖然歷史上有借兵的例子，但面對遍佈全國的黃巾軍，朝廷選擇了最直接但也最危險的方法：讓地方官員自己搞定。')">A. 向周邊的少數民族（如匈奴）借兵平亂</button>
+            <button class="option-btn" onclick="checkAnswer('q9', true, '沒錯！皇帝將軍事權力下放給地方長官【州牧】，讓他們自己招兵買馬平亂。這無異於飲鴆止渴。', 'q10')">B. 將兵權下放給地方長官（州牧），讓他們自行招兵買馬平亂</button>
         </div>
         <div class="feedback" id="fb-q9"></div>
     </div>
@@ -274,10 +276,10 @@
     <div class="rpg-box" id="q10">
         <h2 class="stage-title">終局：東漢的滅亡</h2>
         <div class="question-text">
-            <strong>問題 10：黃巾之亂最終被平定了。但你認為這些手握重兵、自己招兵買馬的地方州牧，事後會乖乖聽從衰弱朝廷的命令，交回兵權嗎？</strong>
+            <strong>問題 10：黃巾之亂最終被平定了。但你認為這些手握重兵、自己招募軍隊的地方州牧，事後會乖乖聽從衰弱朝廷的命令，交回兵權嗎？</strong>
         </div>
         <div class="options-container">
-            <button class="option-btn" onclick="checkAnswer('q10', false, '在權力面前，加上朝廷已經失去威信，州牧們是不會輕易交出兵權的。')">A. 會，因為他們對大漢皇帝絕對忠誠</button>
+            <button class="option-btn" onclick="checkAnswer('q10', false, '在平定黃巾之亂的過程中，中央軍隊的實力早已消耗殆盡，朝廷失去了威懾力，根本無法逼迫州牧交出兵權。')">A. 會，因為朝廷仍有強大的中央軍隊可以威懾他們</button>
             <button class="option-btn" onclick="checkAnswer('q10', true, '完全正確！州牧們擁兵自重，拒絕交回兵權，各自佔據地盤，這就是【州牧割據】。', 'summary-final')">B. 不會，他們擁兵自立，各自佔據地盤稱霸</button>
         </div>
         <div class="feedback" id="fb-q10"></div>
@@ -313,7 +315,7 @@
             }
         } else {
             feedbackEl.className = 'feedback wrong';
-            feedbackEl.innerHTML = message + ' (請重新選擇)';
+            feedbackEl.innerHTML = '❌ ' + message; // 加入錯誤小圖示更醒目
         }
     }
 
